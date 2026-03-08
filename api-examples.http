@@ -1,0 +1,106 @@
+### Примеры HTTP запросов для тестирования API
+### Можно использовать в IntelliJ IDEA или VS Code с расширением REST Client
+
+### 1. Получить все книги
+GET http://localhost:8080/api/books
+Accept: application/json
+
+### 2. Получить книгу по ID
+GET http://localhost:8080/api/books/1
+Accept: application/json
+
+### 3. Создать новую книгу
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Architecture",
+  "author": "Robert Martin",
+  "isbn": "978-0-13-449416-6",
+  "totalCopies": 2,
+  "availableCopies": 2,
+  "publicationYear": 2017
+}
+
+### 4. Получить всех читателей
+GET http://localhost:8080/api/readers
+Accept: application/json
+
+### 5. Создать нового читателя
+POST http://localhost:8080/api/readers
+Content-Type: application/json
+
+{
+  "firstName": "Анна",
+  "lastName": "Волкова",
+  "email": "anna.volkova@email.com",
+  "phone": "+7-900-999-1111"
+}
+
+### 6. Выдать книгу (хранимая процедура)
+POST http://localhost:8080/api/library/borrow
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "readerId": 1,
+  "loanDays": 14
+}
+
+### 7. Вернуть книгу (хранимая процедура с расчетом штрафа)
+POST http://localhost:8080/api/library/return/1?finePerDay=10.00
+
+### 8. Получить популярные книги (хранимая процедура)
+GET http://localhost:8080/api/library/popular-books?limit=5
+Accept: application/json
+
+### 9. Получить список должников (хранимая процедура)
+GET http://localhost:8080/api/library/debtors
+Accept: application/json
+
+### 10. Получить историю читателя (хранимая процедура)
+GET http://localhost:8080/api/library/reader-history/1
+Accept: application/json
+
+### 11. Обновить статус просроченных книг (хранимая процедура)
+POST http://localhost:8080/api/library/update-overdue
+
+### 12. Тест сценария: выдача и возврат книги
+
+# Шаг 1: Создать читателя
+POST http://localhost:8080/api/readers
+Content-Type: application/json
+
+{
+  "firstName": "Тест",
+  "lastName": "Тестов",
+  "email": "test.testov@email.com",
+  "phone": "+7-900-000-0000"
+}
+
+###
+
+# Шаг 2: Выдать книгу (сохраните loanId из ответа)
+POST http://localhost:8080/api/library/borrow
+Content-Type: application/json
+
+{
+  "bookId": 8,
+  "readerId": 6,
+  "loanDays": 1
+}
+
+###
+
+# Шаг 3: Проверить популярные книги
+GET http://localhost:8080/api/library/popular-books?limit=3
+
+###
+
+# Шаг 4: Вернуть книгу (используйте loanId из шага 2)
+POST http://localhost:8080/api/library/return/2?finePerDay=15.00
+
+###
+
+# Шаг 5: Проверить историю читателя
+GET http://localhost:8080/api/library/reader-history/6
